@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe3ec"/>
+      <stop offset="0.45" stop-color="#ffe9dc"/>
+      <stop offset="1" stop-color="#e9e0ff"/>
+    </linearGradient>
+    <radialGradient id="glowPink" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ff7aa8" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff7aa8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowOrange" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffa45c" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffa45c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowViolet" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#a98bff" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#a98bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="photoA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffb8cf"/>
+      <stop offset="1" stop-color="#ff8a65"/>
+    </linearGradient>
+    <linearGradient id="photoB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b9c8ff"/>
+      <stop offset="1" stop-color="#e4b5ff"/>
+    </linearGradient>
+    <linearGradient id="photoC" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd59e"/>
+      <stop offset="1" stop-color="#ff9db5"/>
+    </linearGradient>
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fd267a"/>
+      <stop offset="1" stop-color="#ff6036"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#5b3a8c" flood-opacity="0.18"/>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+    <!-- Полароид: белая рамка с широким низом, внутри «фото» с солнцем и холмами. -->
+    <symbol id="polaroid" viewBox="0 0 260 310">
+      <rect width="260" height="310" rx="14" fill="#fff" fill-opacity="0.9"/>
+      <rect x="18" y="18" width="224" height="214" rx="8"/>
+      <circle cx="180" cy="80" r="26" fill="#fff" fill-opacity="0.75"/>
+      <path d="M18 232 L18 176 Q80 120 140 170 Q190 130 242 168 L242 232 Z" fill="#fff" fill-opacity="0.35"/>
+      <rect x="60" y="256" width="140" height="10" rx="5" fill="#000" fill-opacity="0.08"/>
+    </symbol>
+    <symbol id="heartShape" viewBox="0 0 100 90">
+      <path d="M50 88 C20 66 0 48 0 26 C0 11 12 0 27 0 C37 0 45 5 50 13 C55 5 63 0 73 0 C88 0 100 11 100 26 C100 48 80 66 50 88 Z"/>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 40 40">
+      <path d="M20 0 C22 12 28 18 40 20 C28 22 22 28 20 40 C18 28 12 22 0 20 C12 18 18 12 20 0 Z"/>
+    </symbol>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+
+  <!-- Мягкий свет пятнами: глубина без резких форм. -->
+  <g filter="url(#soft)">
+    <ellipse cx="260" cy="180" rx="420" ry="300" fill="url(#glowPink)"/>
+    <ellipse cx="1700" cy="260" rx="460" ry="320" fill="url(#glowOrange)"/>
+    <ellipse cx="1500" cy="960" rx="520" ry="320" fill="url(#glowViolet)"/>
+    <ellipse cx="420" cy="980" rx="460" ry="260" fill="url(#glowOrange)"/>
+  </g>
+
+  <!-- Разбросанные полароиды. -->
+  <g filter="url(#shadow)">
+    <use href="#polaroid" x="70" y="90" width="250" height="298" fill="url(#photoA)" transform="rotate(-12 195 239)" opacity="0.9"/>
+    <use href="#polaroid" x="1560" y="70" width="230" height="274" fill="url(#photoB)" transform="rotate(10 1675 207)" opacity="0.88"/>
+    <use href="#polaroid" x="1640" y="640" width="270" height="322" fill="url(#photoC)" transform="rotate(-8 1775 801)" opacity="0.85"/>
+    <use href="#polaroid" x="120" y="690" width="220" height="262" fill="url(#photoB)" transform="rotate(9 230 821)" opacity="0.85"/>
+    <use href="#polaroid" x="860" y="-90" width="200" height="238" fill="url(#photoC)" transform="rotate(6 960 29)" opacity="0.55"/>
+    <use href="#polaroid" x="980" y="880" width="210" height="250" fill="url(#photoA)" transform="rotate(-5 1085 1005)" opacity="0.6"/>
+  </g>
+
+  <!-- Сердечки: правый свайп. -->
+  <g fill="url(#heart)">
+    <use href="#heartShape" x="390" y="330" width="64" height="58" transform="rotate(-14 422 359)" opacity="0.8"/>
+    <use href="#heartShape" x="1470" y="420" width="88" height="79" transform="rotate(12 1514 459)" opacity="0.75"/>
+    <use href="#heartShape" x="1320" y="150" width="40" height="36" opacity="0.6"/>
+    <use href="#heartShape" x="560" y="900" width="46" height="41" transform="rotate(10 583 920)" opacity="0.6"/>
+    <use href="#heartShape" x="1260" y="760" width="34" height="31" opacity="0.5"/>
+  </g>
+  <g fill="none" stroke="#fd267a" stroke-width="3" stroke-opacity="0.35">
+    <use href="#heartShape" x="700" y="160" width="70" height="63" transform="rotate(-8 735 191)"/>
+    <use href="#heartShape" x="1180" y="560" width="56" height="50"/>
+  </g>
+
+  <!-- Искры. -->
+  <g fill="#fff">
+    <use href="#spark" x="520" y="200" width="34" height="34" opacity="0.95"/>
+    <use href="#spark" x="1390" y="320" width="26" height="26" opacity="0.9"/>
+    <use href="#spark" x="1840" y="520" width="30" height="30" opacity="0.85"/>
+    <use href="#spark" x="360" y="600" width="22" height="22" opacity="0.85"/>
+    <use href="#spark" x="840" y="1000" width="28" height="28" opacity="0.8"/>
+    <use href="#spark" x="1080" y="120" width="20" height="20" opacity="0.8"/>
+  </g>
+  <g fill="#ff8a65" opacity="0.55">
+    <use href="#spark" x="640" y="460" width="18" height="18"/>
+    <use href="#spark" x="1600" y="560" width="16" height="16"/>
+    <use href="#spark" x="250" y="470" width="14" height="14"/>
+  </g>
+</svg>

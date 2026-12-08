@@ -18,7 +18,7 @@ export function DuelTile({ match, hideScore, compact }: DuelTileProps) {
   const decided = match.decided_by ? decidedByLabels[match.decided_by] : null;
 
   return (
-    <article className="flex flex-col gap-3 rounded-2xl border border-line bg-surface p-4" data-testid={`duel-${match.id}`}>
+    <article className="flex flex-col gap-3 rounded-xl border border-line-strong bg-surface p-4 shadow-hard" data-testid={`duel-${match.id}`}>
       <div className="grid grid-cols-2 gap-3">
         {photos.map((photo, index) => {
           const winner = match.winner_id === photo.id;

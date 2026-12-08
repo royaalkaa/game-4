@@ -58,12 +58,13 @@ export function PhotoUploader({ battleId, onUploaded }: PhotoUploaderProps) {
   };
 
   return (
-    <section aria-label="Загрузка фото" className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4">
-      <h2 className="text-lg font-semibold">Загрузка фото</h2>
-      <p className="text-sm text-muted">JPEG, PNG или WebP до 10 МБ. Можно выбрать несколько файлов сразу.</p>
-      <label className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 rounded-lg border-2 border-line-strong bg-surface px-4 py-2 font-medium transition-colors duration-150 hover:bg-surface-hover focus-within:outline-2 focus-within:outline-primary">
+    <section aria-label="Загрузка фото" className="flex flex-col gap-3">
+      <label
+        data-button="secondary"
+        className="inline-flex min-h-11 w-fit cursor-pointer items-center gap-2 rounded-full border px-4 py-2 font-semibold focus-within:outline-2 focus-within:outline-primary"
+      >
         <ImagePlus aria-hidden size={18} />
-        Выбрать файлы
+        Добавить фото
         <input
           type="file"
           multiple

@@ -27,7 +27,10 @@ export function LoginForm({ onSuccess }: LoginFormProps) {
   };
 
   return (
-    <form onSubmit={(event) => void submit(event)} className="mx-auto flex w-full max-w-sm flex-col gap-4 py-12">
+    <form
+      onSubmit={(event) => void submit(event)}
+      className="mx-auto mt-[18vh] flex w-full max-w-sm flex-col gap-4 rounded-xl border border-line-strong bg-surface p-6 shadow-hard"
+    >
       <h1 className="text-2xl font-bold">Вход для ведущего</h1>
       <label className="flex flex-col gap-1">
         <span>Пароль</span>

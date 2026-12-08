@@ -51,7 +51,7 @@ describe('PhotoUploader', () => {
       new File(['a'], 'sea.jpg', { type: 'image/jpeg' }),
       new File(['b'], 'huge.png', { type: 'image/png' }),
     ];
-    await userEvent.upload(screen.getByLabelText('Выбрать файлы'), files);
+    await userEvent.upload(screen.getByLabelText('Добавить фото'), files);
     await userEvent.type(screen.getByLabelText('Подпись к sea.jpg'), 'Море');
     await userEvent.click(screen.getByRole('button', { name: 'Загрузить: 2' }));
 

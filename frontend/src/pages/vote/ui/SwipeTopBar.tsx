@@ -13,7 +13,7 @@ export function SwipeTopBar({ battle, offsetMs }: SwipeTopBarProps) {
   const label =
     battle.status !== 'active' ? statusLabels[battle.status] : battle.phase === 'collecting' ? 'Приём фото' : 'Голосование';
   return (
-    <header className="flex items-center gap-3">
+    <header className="flex items-center gap-3 rounded-[22px] border border-[rgb(255_255_255/0.75)] bg-[rgb(255_255_255/0.6)] px-3 py-2 shadow-[0_8px_32px_rgb(31_38_135/0.1)] backdrop-blur-xl backdrop-saturate-150">
       <span className="bg-brand flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#fff]">
         <Flame aria-hidden size={22} fill="currentColor" strokeWidth={1.5} />
       </span>

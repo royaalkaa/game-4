@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
-import { Heart, ImagePlus, Plus, Swords, X } from 'lucide-react';
+import { Heart, ImagePlus, Swords, X } from 'lucide-react';
 import { asApiError, type BattleMode } from '@/shared/api';
 import { Button } from '@/shared/ui';
 import { setBackground } from '@/features/battle-background';
@@ -93,9 +93,8 @@ export function CreateBattleForm({ onCreated }: CreateBattleFormProps) {
     <form
       onSubmit={(event) => void submit(event)}
       aria-label="Новый батл"
-      className="flex flex-col gap-4 rounded-md border-2 border-line-strong bg-surface p-4 shadow-hard sm:p-6 lg:sticky lg:top-6"
+      className="flex flex-col gap-4"
     >
-      <h2 className="text-xl font-semibold">Новый батл</h2>
       <fieldset className="grid grid-cols-2 gap-2">
         <legend className="mb-1">Режим</legend>
         {(
@@ -178,7 +177,7 @@ export function CreateBattleForm({ onCreated }: CreateBattleFormProps) {
             className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border-2 border-line-strong bg-surface px-3 peer-focus-visible:outline-2 peer-focus-visible:outline-primary"
           >
             <ImagePlus aria-hidden size={18} />
-            {background ? 'Другой фон' : 'Загрузить (необязательно)'}
+            {background ? 'Другой фон' : 'Выбрать фон'}
           </label>
           {background && (
             <>
@@ -201,8 +200,7 @@ export function CreateBattleForm({ onCreated }: CreateBattleFormProps) {
         </p>
       )}
       <Button type="submit" variant="primary" disabled={busy || title.trim() === ''}>
-        <Plus aria-hidden size={18} />
-        Создать батл
+        Создать
       </Button>
     </form>
   );

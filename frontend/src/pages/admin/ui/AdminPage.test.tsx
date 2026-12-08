@@ -46,7 +46,7 @@ describe('AdminPage', () => {
     await userEvent.type(await screen.findByLabelText('Пароль'), 'secret');
     await userEvent.click(screen.getByRole('button', { name: 'Войти' }));
     expect(await screen.findByText('Весенний батл')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Весенний батл/ })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: /Весенний батл/ })[0]).toHaveAttribute(
       'href',
       generatePath(routePaths.adminBattle, { battleId: '3' }),
     );
@@ -84,6 +84,7 @@ describe('AdminPage', () => {
       [`POST ${apiUrl('adminBattles')}`]: () => json(makeAdminBattle({ id: 9, status: 'draft' })),
     });
     renderAdmin();
+    await userEvent.click(await screen.findByRole('button', { name: 'Создать батл' }));
     await userEvent.type(await screen.findByLabelText('Название'), 'Новый');
     await userEvent.type(screen.getByLabelText('Тема'), 'Море');
     const [roundMinutes, freezeMinutes] = screen.getAllByLabelText('Минуты');
@@ -95,7 +96,7 @@ describe('AdminPage', () => {
     await userEvent.clear(freezeMinutes!);
     await userEvent.type(freezeMinutes!, '1');
     await userEvent.click(screen.getByLabelText('Автостарт следующего раунда'));
-    await userEvent.click(screen.getByRole('button', { name: 'Создать батл' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Создать' }));
 
     expect(await screen.findByTestId('location')).toHaveTextContent(
       generatePath(routePaths.adminBattle, { battleId: '9' }),

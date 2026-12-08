@@ -24,7 +24,7 @@ export function BattleHeader({ battle, offsetMs, large = false }: BattleHeaderPr
       {battle.theme && <p className={large ? 'text-3xl text-muted' : 'text-muted'}>Тема: {battle.theme}</p>}
       <div className={`flex flex-wrap items-center gap-x-4 gap-y-1 ${large ? 'mt-4 text-4xl' : 'mt-1 text-base'}`}>
         {showPill ? (
-          <span className="rounded-md border-2 border-line-strong bg-primary px-2 py-0.5 font-semibold text-on-primary">
+          <span className="rounded-full border-2 border-line-strong bg-primary px-3 py-0.5 font-semibold text-on-primary">
             {pill}
           </span>
         ) : (

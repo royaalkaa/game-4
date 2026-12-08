@@ -1,41 +1,64 @@
-@import 'tailwindcss';
+@import "tailwindcss";
 /* Fonts are bundled, so the hall screen works without internet access. */
-@import '@fontsource-variable/unbounded';
-@import '@fontsource-variable/golos-text';
+@import "@fontsource-variable/unbounded";
+@import "@fontsource-variable/golos-text";
 
 @theme {
   --color-*: initial;
-  --color-canvas: #f3eee4;
-  --color-surface: #fbf8f2;
-  --color-surface-hover: #f0e9dc;
-  --color-sunken: #e6dece;
-  --color-line: #d6ccba;
-  --color-line-strong: #1b1a17;
-  --color-fg: #1b1a17;
-  --color-muted: #6b6458;
-  --color-primary: #e2462f;
-  --color-primary-hover: #c63a25;
-  --color-primary-soft: #f8ddd5;
-  --color-on-primary: #fff8f0;
-  --color-accent: #2d3fe0;
-  --color-accent-hover: #2232c0;
-  --color-danger: #b3261e;
-  --color-danger-soft: #f6dcd8;
-  --color-success: #2e7d4a;
-  --color-overlay: rgb(27 26 23 / 0.55);
+  /* Light screens are frosted glass over the same wallpaper as the other games. */
+  --color-canvas: #f8ebe0;
+  --color-surface: rgb(255 255 255 / 0.55);
+  --color-surface-hover: rgb(255 255 255 / 0.75);
+  --color-sunken: rgb(118 118 128 / 0.12);
+  --color-line: rgb(60 60 67 / 0.14);
+  --color-line-strong: rgb(255 255 255 / 0.75);
+  --color-fg: #1c1c1e;
+  --color-muted: rgb(60 60 67 / 0.72);
+  --color-primary: #ea580c;
+  --color-primary-hover: #c2410c;
+  --color-primary-soft: rgb(234 88 12 / 0.12);
+  --color-on-primary: #ffffff;
+  --color-accent: #db2777;
+  --color-accent-hover: #be185d;
+  --color-danger: #d70015;
+  --color-danger-soft: rgb(255 59 48 / 0.14);
+  --color-success: #248a3d;
+  --color-overlay: rgb(60 60 67 / 0.22);
   --color-qr: #ffffff;
   --color-dot: rgb(27 26 23 / 0.09);
 
-  --font-sans: 'Golos Text Variable', system-ui, 'Segoe UI', sans-serif;
-  --font-display: 'Unbounded Variable', 'Golos Text Variable', system-ui, sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI Variable", "Segoe UI", "Golos Text Variable", system-ui,
+    sans-serif;
+  --font-display: var(--font-sans);
 
-  /* A flat offset shadow reads like a printed sticker, not a floating card. */
-  --shadow-hard: 4px 4px 0 0 var(--color-line-strong);
-  --shadow-hard-sm: 2px 2px 0 0 var(--color-line-strong);
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --radius-xl: 26px;
+
+  --shadow-hard:
+    inset 0 1px 0 rgb(255 255 255 / 0.6), 0 0 0 0.5px rgb(0 0 0 / 0.08),
+    0 8px 32px rgb(31 38 135 / 0.1);
+  --shadow-hard-sm:
+    inset 0 1px 0 rgb(255 255 255 / 0.6), 0 0 0 0.5px rgb(0 0 0 / 0.08),
+    0 6px 18px rgb(31 38 135 / 0.1);
+}
+
+:root {
+  --gradient-brand: linear-gradient(45deg, #fd267a 0%, #ff6036 100%);
+  --shadow-soft: 0 8px 32px rgb(31 38 135 / 0.12);
 }
 
 /* The projector screen is dark: the same tokens get darker values inside it. */
 .theme-hall {
+  --font-display:
+    "Unbounded Variable", "Golos Text Variable", system-ui, sans-serif;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --shadow-hard: 4px 4px 0 0 var(--color-line-strong);
+  --shadow-hard-sm: 2px 2px 0 0 var(--color-line-strong);
   --color-canvas: #14120f;
   --color-surface: #1f1c18;
   --color-surface-hover: #2a2621;
@@ -59,9 +82,11 @@
 
 body {
   background-color: var(--color-canvas);
-  /* A fine dot grid, like a cutting mat: texture without decoration. */
-  background-image: radial-gradient(var(--color-dot) 1px, transparent 1.5px);
-  background-size: 22px 22px;
+  /* Wallpaper like on an iPhone: light spheres with a warm glowing rim, as in the other games. */
+  background-image: url("../shared/assets/wallpapers/battle.svg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
   color: var(--color-fg);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -70,7 +95,104 @@ body {
 h1,
 h2 {
   font-family: var(--font-display);
-  letter-spacing: -0.01em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/*
+ * Frosted glass on the light screens, like iOS and the other games. The hall screen and the
+ * swipe screens keep their own look, so these rules skip everything inside them.
+ */
+.bg-surface:not(.theme-hall *, .theme-swipe *) {
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+}
+
+.border-line-strong:not(.theme-hall *, .theme-swipe *) {
+  border-width: 1px;
+}
+
+/* Buttons are Liquid Glass pills: clear glass with a highlight at the top edge. */
+[data-button]:not(.theme-hall *, .theme-swipe *) {
+  border-width: 1px;
+  border-color: rgb(255 255 255 / 0.75);
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.4) 0%,
+    rgb(255 255 255 / 0) 38%,
+    rgb(60 60 90 / 0.06) 100%
+  );
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 0.95),
+    inset 0 -1px 1px rgb(255 255 255 / 0.3),
+    0 0 0 0.5px rgb(0 0 0 / 0.14),
+    0 6px 18px rgb(31 38 135 / 0.12);
+  color: var(--color-fg);
+}
+
+[data-button]:not(.theme-hall *, .theme-swipe *):hover:not(:disabled) {
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.55) 0%,
+    rgb(255 255 255 / 0.1) 38%,
+    rgb(60 60 90 / 0.1) 100%
+  );
+}
+
+[data-button]:not(.theme-hall *, .theme-swipe *):active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* The main action is the same glass, a little denser and bold, so it stands out next to the rest. */
+[data-button="primary"]:not(.theme-hall *, .theme-swipe *),
+[data-button="accent"]:not(.theme-hall *, .theme-swipe *) {
+  border-color: rgb(255 255 255 / 0.85);
+  background: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.45) 0%,
+    rgb(255 255 255 / 0.05) 38%,
+    rgb(40 40 70 / 0.12) 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgb(255 255 255 / 1),
+    inset 0 -1px 1px rgb(255 255 255 / 0.4),
+    0 0 0 0.5px rgb(0 0 0 / 0.18),
+    0 8px 22px rgb(31 38 135 / 0.16);
+  font-weight: 700;
+}
+
+[data-button="danger"]:not(.theme-hall *, .theme-swipe *) {
+  color: var(--color-danger);
+}
+
+/* Inside a glass card a button's own blur only sees the card's white, not the wallpaper. */
+.bg-surface [data-button]:not(.theme-hall *, .theme-swipe *) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* Fields like on iOS: a grey fill without a border that lightens while typing. */
+:is(
+  input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"]),
+  select,
+  textarea
+):not(.theme-hall *, .theme-swipe *) {
+  border-color: transparent;
+  background-color: rgb(118 118 128 / 0.12);
+  border-radius: 14px;
+}
+
+:is(
+    input:not([type="checkbox"], [type="radio"], [type="file"], [type="range"]),
+    select,
+    textarea
+  ):not(.theme-hall *, .theme-swipe *):focus {
+  outline: none;
+  background-color: rgb(255 255 255 / 0.92);
+  box-shadow: 0 0 0 3px rgb(60 60 67 / 0.18);
 }
 
 /* Swipe battles. The first card nudges sideways once to show that it can be dragged. */
@@ -116,7 +238,8 @@ h2 {
   }
   100% {
     opacity: 0;
-    transform: rotate(var(--angle)) translateY(calc(var(--reach) * -1)) scale(0.4);
+    transform: rotate(var(--angle)) translateY(calc(var(--reach) * -1))
+      scale(0.4);
   }
 }
 
@@ -152,13 +275,13 @@ h2 {
   --color-success: #1ec97a;
   --color-danger: #ff4458;
   --color-danger-soft: #ffe6e9;
-  --font-display: 'Golos Text Variable', system-ui, sans-serif;
+  --font-display: "Golos Text Variable", system-ui, sans-serif;
   --radius-md: 14px;
   --radius-lg: 18px;
   --radius-xl: 22px;
   --gradient-brand: linear-gradient(45deg, #fd267a 0%, #ff6036 100%);
   --shadow-soft: 0 2px 18px rgb(33 38 46 / 0.12);
-  background-color: var(--color-canvas);
+  background-color: transparent;
   background-image: none;
   color: var(--color-fg);
 }
@@ -196,7 +319,7 @@ h2 {
   box-shadow: var(--shadow-soft);
 }
 
-.theme-swipe [data-button='primary'] {
+.theme-swipe [data-button="primary"] {
   border-color: transparent;
   background-image: var(--gradient-brand);
   color: #ffffff;

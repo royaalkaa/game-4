@@ -11,7 +11,8 @@ import { JoinLinkText } from './JoinLinkText';
 import { SwipeHall } from './SwipeHall';
 
 function Hall({ children }: { children: ReactNode }) {
-  return <div className="theme-hall min-h-screen bg-canvas p-10 text-fg">{children}</div>;
+  // Светлое стекло на фоне батла, как пульт и другие игры.
+  return <div className="min-h-screen px-[3vw] py-[3vh] text-fg">{children}</div>;
 }
 
 export function ScreenPage() {
@@ -65,7 +66,8 @@ export function ScreenPage() {
 
   if (battle.mode === 'swipe' && (battle.status === 'finished' || battle.status === 'active')) {
     return (
-      <div className="theme-hall theme-swipe min-h-screen bg-canvas p-10 text-fg">
+      // Свайпы в зале в том же стекле, что пульт и другие игры, и целиком в один экран.
+      <div className="fixed inset-0 overflow-hidden px-[3vw] py-[3vh] text-fg">
         {error && <StaleBanner message={error.message} />}
         <SwipeHall battle={battle} battleId={battleId} offsetMs={offsetMs} qrSrc={qrSrc} />
       </div>
@@ -74,7 +76,7 @@ export function ScreenPage() {
 
   if (battle.status === 'finished' && battle.winner) {
     return (
-      <div className="theme-hall fixed inset-0 flex flex-col bg-canvas text-fg">
+      <div className="fixed inset-0 flex flex-col text-fg">
         <PhotoFrame
           src={battle.winner.url}
           alt={battle.winner.caption ?? 'Фото победителя'}
@@ -108,14 +110,18 @@ export function ScreenPage() {
     <Hall>
       {error && <StaleBanner message={error.message} />}
       <div className="grid grid-cols-[440px_1fr] gap-10">
-        <aside className="flex flex-col items-center gap-4 text-center">
-          <img src={qrSrc} alt="QR-код для входа в голосование" className="w-full rounded-2xl bg-qr p-4" />
+        <aside className="flex flex-col items-center gap-4 rounded-xl border border-line-strong bg-surface p-6 text-center shadow-hard">
+          <div className="bg-brand w-full rounded-[28px] p-2 shadow-[0_0_60px_rgb(253_38_122/0.3)]">
+            <img src={qrSrc} alt="QR-код для входа в голосование" className="w-full rounded-[22px] bg-qr p-4" />
+          </div>
           <p className="text-4xl font-semibold">Сканируй и голосуй</p>
           <JoinLinkText battleId={battleId} />
           <p className="text-2xl text-muted">Зрителей: {battle.voters}</p>
         </aside>
         <section className="flex flex-col gap-8">
-          <BattleHeader large battle={battle} offsetMs={offsetMs} />
+          <div className="rounded-xl border border-line-strong bg-surface p-6 shadow-hard">
+            <BattleHeader large battle={battle} offsetMs={offsetMs} />
+          </div>
           {battle.round_state === 'running' && (
             <p className="inline-flex items-center gap-3 text-4xl font-semibold">
               <EyeOff aria-hidden size={40} />

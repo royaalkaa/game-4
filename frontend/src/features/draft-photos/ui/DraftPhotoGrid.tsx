@@ -42,16 +42,16 @@ export function DraftPhotoGrid({
 
   return (
     <section aria-label="Фото батла" className="flex flex-col gap-3">
-      <h2 className="text-lg font-semibold">Фото: {photos.length}</h2>
+      <p className="text-sm text-muted">Фото: {photos.length}</p>
       {error && (
         <p role="alert" className="text-danger">
           {error}
         </p>
       )}
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
         {photos.map((photo, index) => (
-          <li key={photo.id} className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-2">
-            <PhotoFrame src={photo.url} alt={photo.caption ?? `Фото ${index + 1}`} className="h-36 w-full" />
+          <li key={photo.id} className="flex flex-col gap-2 rounded-lg border border-line-strong bg-surface p-2">
+            <PhotoFrame src={photo.url} alt={photo.caption ?? `Фото ${index + 1}`} className="aspect-[3/4] w-full" />
             <p className="truncate text-sm">{photo.caption || 'Без подписи'}</p>
             <Button variant="danger" className="min-h-9 text-sm" onClick={() => setTarget(photo)}>
               <Trash2 aria-hidden size={16} />

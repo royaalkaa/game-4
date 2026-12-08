@@ -63,21 +63,21 @@ function Podium({ entries, large }: PodiumProps) {
   const [first, second, third] = entries;
   if (!first) return null;
   const places = [
-    { entry: second, place: 2, photo: large ? 'h-[30vh]' : 'h-32', step: large ? 'h-[9vh]' : 'h-10' },
-    { entry: first, place: 1, photo: large ? 'h-[40vh]' : 'h-44', step: large ? 'h-[14vh]' : 'h-16' },
-    { entry: third, place: 3, photo: large ? 'h-[26vh]' : 'h-28', step: large ? 'h-[6vh]' : 'h-7' },
+    { entry: second, place: 2, photo: large ? 'h-[24vh]' : 'h-32', step: large ? 'h-[7vh]' : 'h-10' },
+    { entry: first, place: 1, photo: large ? 'h-[32vh]' : 'h-44', step: large ? 'h-[10vh]' : 'h-16' },
+    { entry: third, place: 3, photo: large ? 'h-[20vh]' : 'h-28', step: large ? 'h-[5vh]' : 'h-7' },
   ];
 
   return (
     <div className="relative flex w-full items-end justify-center gap-3 sm:gap-6" data-testid="podium">
       {places.map(({ entry, place, photo, step }) => {
-        if (!entry) return <div key={place} className={large ? 'w-[30vh]' : 'w-1/3'} />;
+        if (!entry) return <div key={place} className={large ? 'w-[24vh]' : 'w-1/3'} />;
         const winner = place === 1;
         return (
           <div
             key={entry.photo.id}
             className={`flex animate-[rise_0.7s_ease-out_both] flex-col items-center ${
-              large ? (winner ? 'w-[36vh]' : 'w-[30vh]') : 'w-1/3'
+              large ? (winner ? 'w-[30vh]' : 'w-[24vh]') : 'w-1/3'
             }`}
             style={{ animationDelay: `${winner ? 0.5 : place === 2 ? 0.2 : 0}s` }}
           >
@@ -102,8 +102,8 @@ function Podium({ entries, large }: PodiumProps) {
                   </div>
                   <Crown
                     aria-label="1 место"
-                    className={`absolute left-1/2 z-10 -translate-x-1/2 text-[#ffd23f] ${large ? '-top-16' : '-top-8'}`}
-                    size={large ? 64 : 32}
+                    className={`absolute left-1/2 z-10 -translate-x-1/2 text-[#ffd23f] ${large ? '-top-[5vh]' : '-top-8'}`}
+                    size={large ? 44 : 32}
                     fill="currentColor"
                   />
                 </>
@@ -134,7 +134,7 @@ function Podium({ entries, large }: PodiumProps) {
             <div
               className={`mt-2 flex w-full items-start justify-center rounded-t-lg pt-1 font-black ${step} ${
                 winner ? 'bg-brand text-[#fff]' : 'bg-surface text-muted'
-              } ${large ? 'text-5xl' : 'text-lg'}`}
+              } ${large ? 'text-[4vh]' : 'text-lg'}`}
             >
               {place}
             </div>
@@ -165,14 +165,14 @@ export function SwipeReveal({ entries, large = false, after }: SwipeRevealProps)
   }
 
   return (
-    <section aria-label="Подсчёт голосов" className={`flex w-full flex-col items-center ${large ? 'gap-10' : 'gap-8'}`}>
+    <section aria-label="Подсчёт голосов" className={`flex w-full flex-col items-center ${large ? 'gap-[5vh]' : 'gap-8'}`}>
       <p
         aria-live="polite"
         className={
           finished
             ? // Big slanted gradient title, like the screen after a mutual like.
-              `text-brand px-2 text-center font-black italic ${large ? 'text-8xl' : 'text-5xl'}`
-            : `text-center font-extrabold ${large ? 'text-6xl' : 'text-2xl'}`
+              `text-brand px-2 text-center font-black italic ${large ? 'text-[8vh] leading-none' : 'text-5xl'}`
+            : `text-center font-extrabold ${large ? 'text-[5vh]' : 'text-2xl'}`
         }
       >
         {finished ? 'Победитель!' : step === 0 ? 'Считаем голоса…' : `В игре: ${inGame}`}

@@ -38,13 +38,17 @@ export function BackgroundPicker({ battle, battleId, refresh }: BackgroundPicker
   };
 
   return (
-    <section aria-label="Фон" className="flex flex-col gap-3 rounded-md border-2 border-line bg-surface p-4">
+    <section aria-label="Фон" className="flex flex-col gap-3 rounded-xl border border-line-strong bg-surface p-4 shadow-hard sm:p-5">
       <div>
         <h2 className="text-lg font-semibold">Фон</h2>
-        <p className="text-sm text-muted">На экране зала и телефонах гостей. JPEG, PNG или WebP до 10 МБ.</p>
+        <p className="text-sm text-muted">На экране для зала и телефонах гостей. JPEG, PNG или WebP до 10 МБ.</p>
       </div>
-      {url && (
-        <img src={url} alt="Текущий фон" className="aspect-video w-full max-w-sm rounded-md border-2 border-line object-cover" />
+      {url ? (
+        <img src={url} alt="Текущий фон" className="aspect-video w-full rounded-lg border border-line-strong object-cover" />
+      ) : (
+        <p className="flex aspect-video w-full items-center justify-center rounded-lg border border-dashed border-line-strong text-muted">
+          Стоит фон по умолчанию
+        </p>
       )}
       <div className="flex flex-wrap gap-3">
         <input
@@ -58,10 +62,11 @@ export function BackgroundPicker({ battle, battleId, refresh }: BackgroundPicker
         />
         <label
           htmlFor={inputId}
-          className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border-2 border-line-strong bg-surface px-4 font-semibold peer-focus-visible:outline-2 peer-focus-visible:outline-primary peer-disabled:cursor-wait peer-disabled:opacity-60"
+          data-button="secondary"
+          className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 font-semibold peer-focus-visible:outline-2 peer-focus-visible:outline-primary peer-disabled:cursor-wait peer-disabled:opacity-60"
         >
           {busy ? <LoaderCircle aria-hidden size={18} className="animate-spin" /> : <ImagePlus aria-hidden size={18} />}
-          {url ? 'Заменить фон' : 'Загрузить фон'}
+          {url ? 'Другой фон' : 'Выбрать фон'}
         </label>
         {url && (
           <Button variant="danger" disabled={busy} onClick={() => void run(() => clearBackground(battleId))}>

@@ -18,7 +18,7 @@ export function JoinLinkText({ battleId }: JoinLinkTextProps) {
       href={data.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="break-all rounded-lg border border-line px-4 py-2 font-mono text-xl text-fg hover:border-primary"
+      className="break-all rounded-lg border border-line px-[1.4vh] py-[0.6vh] font-mono text-[1.6vh] leading-snug text-muted hover:border-primary"
     >
       {shown}
     </a>

@@ -117,11 +117,11 @@ describe('AdminBattlePage', () => {
     expect(await screen.findByText('Вошло зрителей: 42')).toBeInTheDocument();
     expect(screen.getByText('Заморозка: зрители не видят счёт')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Закончить раунд сейчас' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Экран зала' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Открыть экран для зала' })).toHaveAttribute(
       'href',
       generatePath(routePaths.screen, { battleId: '1' }),
     );
-    expect(screen.getByRole('link', { name: 'Экран зала' })).toHaveAttribute('target', '_blank');
+    expect(screen.getByRole('link', { name: 'Открыть экран для зала' })).toHaveAttribute('target', '_blank');
     expect(within(screen.getByTestId('match-11')).getByText('7')).toBeInTheDocument();
     expect(screen.getAllByRole('button', { name: 'Снять фото' })).toHaveLength(4);
   });
